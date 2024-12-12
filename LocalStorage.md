@@ -18,7 +18,7 @@
 > Каждый ключ связан с определенным типом данных, значением по умолчанию и сериализатором (Сериализатор только для `ProtoStore`).
 
 > Ключи находятся в `repository/store/(Proto)Keys.kt`<br/>
-> В этой папке есть файл `GenericSerializer` - нужен только для сериализации Proto данных (`data class`, `enum class`)<br/>
+> В этой папке есть файл `GenericSerializer` - нужен только для сериализации `Proto` данных (`data class`, `enum class`)<br/>
 > Также есть папка `data` - интерфейсы хранимых данных в `ProtoStore`<br/>
 
 ---
@@ -59,7 +59,8 @@ sealed class ProtoKeys<T>(
     serializer = GenericSerializer(serializer<CurrentTheme>(), CurrentTheme.NULL),
   )
 }
-
+```
+```kotlin
 @kotlinx.serialization.Serializable
 enum class CurrentTheme {
   DARK,
@@ -80,18 +81,18 @@ data class User(
 
 ### Использование
 
-1. В `HiltViewModel` получить нужный конструктор (`Store`, `ProtoStore`)
+1. Во `ViewModel` получить доступ к хранилищу
 2. Использовать методы хранилища
 ```kotlin
 @HiltViewModel
 class ThemeViewModel @Inject constructor(
-    private val themeProtoStore: ProtoStore<CurrentTheme>, // 1 Получил экземляр хранилища, context и ключ ему передал hilt, о работе hilt смотри оф. доку
-    @TokenStore private val tokenStore: Store<String>, // 1 Назначение аннотации описано в оф. документации hilt
+    private val themeStore: StorageRepository<CurrentTheme>, // 1 Получил экземляр хранилища, context и ключ ему передал hilt, о работе hilt смотри оф. доку
+    @TokenStore private val tokenStore: StorageRepository<String>, // 1 Назначение аннотации описано в оф. документации hilt
 ) : ViewModel() {
     
     fun fetchTheme() {
         viewModelScope.launch {
-            val currentTheme: CurrentTheme = themeProtoStore.get() // 2 Использование встроенных методов 
+            val currentTheme: CurrentTheme = themeStore.get() // 2 Использование встроенных методов 
         }
     }
 }
@@ -99,8 +100,7 @@ class ThemeViewModel @Inject constructor(
 
 ---
 
-### Создание
+### Создание новых данных
 
-> Для создания новых данных хранилища нужно сделать следующее<br/>
->> 1. Создать ключ в `(Proto)Keys.kt`<br/>
->> 2. Добавить новый ключ в `module/(Proto)StoreModule.kt`, согласно документации [Hilt](#urls)
+> Создать нужный ключ в `(Proto)Keys.kt`<br/>
+> Добавить новый ключ в `module/(Proto)StoreModule.kt`, согласно документации [Hilt](https://dagger.dev/hilt)
