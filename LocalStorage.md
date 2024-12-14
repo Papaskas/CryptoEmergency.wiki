@@ -1,14 +1,14 @@
 ### Для локального хранения используются две [библиотеки](https://developer.android.com/topic/libraries/architecture/datastore) - `DataStore` (ключ: значение) и `ProtoDataStore` (`data class`, `enum class`)
 
 > Реализации этих библиотек интегрированы в проект с помощью [hilt](https://dagger.dev/hilt) >> `module/(Proto)StoreModule.kt`<br/>
-> Они работают в IO потоке
+> Они работают в `IO` потоке
 
 ---
 
 ### Как они реализованы в проекте
 
 > Обе библиотеки реализуют абстрактный класс `StorageRepository`, который затем указывается в `hilt`<br/>
-> На вход они ожидают Context для доступа к хранилищу и `sealed class (Proto)Keys.kt`<br/>
+> На вход они ожидают `Context` для доступа к хранилищу и `sealed class (Proto)Keys.kt`
 
 ---
 
@@ -19,7 +19,7 @@
 
 > Ключи находятся в `repository/store/(Proto)Keys.kt`<br/>
 > В этой папке есть файл `GenericSerializer` - нужен только для сериализации `Proto` данных (`data class`, `enum class`)<br/>
-> Также есть папка `data` - интерфейсы хранимых данных в `ProtoStore`<br/>
+> Также есть папка `data` - интерфейсы хранимых данных в `ProtoStore`
 
 ---
 
@@ -87,7 +87,7 @@ data class User(
 @HiltViewModel
 class ThemeViewModel @Inject constructor(
     private val themeStore: StorageRepository<CurrentTheme>, // 1 Получил экземляр хранилища, context и ключ ему передал hilt, о работе hilt смотри оф. доку
-    @TokenStore private val tokenStore: StorageRepository<String>, // 1 Назначение аннотации описано в оф. документации hilt
+    @TokenStore private val tokenStore: StorageRepository<String>, // 1 Смотри назначение Qualifier в оф. документации hilt
 ) : ViewModel() {
     
     fun fetchTheme() {
