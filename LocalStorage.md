@@ -48,15 +48,15 @@ sealed class ProtoKeys<T>(
   val serializer: Serializer<T>,
 ) {
   data object USER : ProtoKeys<User>(
-    key = stringPreferencesKey("user"),
+    key = stringPreferencesKey("user"), // Имя ключа хранимого в файле
     defaultValue = User(),
     serializer = GenericSerializer(serializer<User>(), User()), // Сериализатор прописывается один раз
   )
 
   data object THEME : ProtoKeys<CurrentTheme>(
-    key = stringPreferencesKey("theme"),
+    key = stringPreferencesKey("theme"), // Имя ключа хранимого в файле
     defaultValue = CurrentTheme.NULL,
-    serializer = GenericSerializer(serializer<CurrentTheme>(), CurrentTheme.NULL),
+    serializer = GenericSerializer(serializer<CurrentTheme>(), CurrentTheme.NULL), // Сериализатор прописывается один раз
   )
 }
 ```
