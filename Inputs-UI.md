@@ -1,4 +1,4 @@
-> 
+# Архитектура логики и наследования текстовых полей
 
 ```mermaid
 graph TB
@@ -14,9 +14,11 @@ graph TB
     Validator --> Email[EmailInput]
 ```
 
+`InputSamples` - Примеры использования текстовых полей
+---
 `Input` - Базовое текстовое поле которое определяет только внешний вид текстового поля.<br/>
 `ValidatorInput` - Наследник `Input` с логикой валидации.<br/>
-`OneTimePassword` - Наследник `ValidatorInput` с логикой одноразового пароля.<br/>
+`OneTimePassword` - Наследник `Input` с логикой одноразового пароля.<br/>
 `DateInput` - Наследник `Input` с логикой даты.<br/>
 `SelectorInput` - Наследник `Input` с логикой селектора элементов.<br/>
 `MaskInput` - Наследник `ValidatorInput` с логикой маски ввода.<br/>
